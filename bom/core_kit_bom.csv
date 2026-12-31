@@ -1,0 +1,14 @@
+tier,subsystem,part_name,material_or_spec,qty,unit_low_usd,unit_high_usd,nre_low_usd,nre_high_usd,nre_type,status,notes
+core_mech,Cassette,Perforated bottom tray (200x200 mm class),304 stainless steel etched/stamped,1,3.50,7.00,1500,5000,stamping/laser die,ESTIMATE (unquoted),Food-contact 304 SS; dishwasher safe; verify flatness under heat
+core_mech,Cassette,Sliding wiper-roller / compliant blade,Platinum-cured silicone over 304 SS rod,1,1.80,3.80,1500,4500,silicone compression mold,ESTIMATE (unquoted),Sets 2.0 mm gap; check fiber tearing in Week 2
+core_mech,Cassette,Cassette frame + snap rails + handle,Food-grade glass-filled PP or Tritan/PPSU,1,2.20,5.20,6000,18000,injection mold (soft to P20),ESTIMATE (unquoted),Must handle air-fryer dehydrate temps (verify HDT >= 110 C!)
+core_mech,Spreading,Removable silicone catch liner / ramp,Platinum-cured food-grade silicone,1,1.50,3.00,1500,4000,compression mold,ESTIMATE (unquoted),Fits under varying juicer chutes; docks loosely not magnetically
+core_mech,Portioning,Manual 4-cavity snap-fit portion press,Food-grade PP (dishwasher safe),1,2.00,4.50,4000,12000,injection mold,ESTIMATE (unquoted),Replaces screw auger in Stage 1A; test 40 +/- 2 g in Week 4
+core_mech,Cleanup,Small crevice brush + quick-start waterproof card,Nylon bristles + laminated card,1,0.70,1.40,0,300,print plate,ESTIMATE (unquoted),Honest eat-fresh / discard-rules card; NO shelf-life claims
+core_mech,Packaging,Retail box + pulp tray insert + freight to US hub,Corrugated + molded fiber + ocean/air,1,3.20,6.50,500,1500,die-cut + drop test,ESTIMATE (unquoted),Includes inbound duty/freight rough buffer
+core_mech,Assembly,Factory assembly + QC inspection (5% scrap buffer),Manual pack-out + gauge check,1,1.50,3.20,0,0,none,ESTIMATE (unquoted),Verify 2.0 mm gap gauge before shipping
+core_puck,Electronics,Pre-certified BLE MCU module (optional Core+ puck),ESP32-S3-WROOM-1 or nRF52840 module,1,2.80,4.80,500,1500,PCB/stencil setup,ESTIMATE (unquoted),Triggers FCC Part 15 Subpart B host test!
+core_puck,Electronics,Load cell bar (1 kg) + HX711 + small OLED/LED,Aluminum strain gauge + ADC + 0.91 in OLED,1,3.50,6.80,0,0,none,ESTIMATE (unquoted),Optional magnetic puck; verify accuracy & drift
+core_puck,Electronics,Battery + charger IC + magnetic dock + sealed enclosure,Li-Po or AAA/AA + USB-C + ABS/silicone seal,1,3.00,6.00,3000,9000,puck injection mold + seal,ESTIMATE (unquoted),AAA avoids UN 38.3 Li-ion shipping fees; evaluate!
+core_puck,Compliance,FCC Part 15 Subpart B SDoC host test (Core+ only),Accredited EMC lab,0,0.00,0.00,2500,5000,regulatory lab,ESTIMATE (unquoted),Needed only if Core+ electronics ship; NOT needed for Core Mech
+core_puck,Compliance,Food-contact material lab declarations (both tiers),FDA 21 CFR silicone / polymer / 304 SS reports,0,0.00,0.00,1000,3500,compliance lab,ESTIMATE (unquoted),Shared across Core Mech & Core+; request mill certs from suppliers

@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Second Press — Concept 0.2: Path to Product</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  :root {
+    --paper: #FCFCF7;
+    --ink: #163B37;
+    --ink-soft: #355853;
+    --muted: #648E81;
+    --sage-bg: #EEF3ED;
+    --sage-mid: #E2EDE7;
+    --sage-line: #C5DCD0;
+    --sage-bar: #BCD7C9;
+    --orange: #F1934E;
+    --orange-deep: #C96420;
+    --peach-bg: #FCECE0;
+    --peach-line: #EFC6A8;
+    --white: #FFFFFF;
+    --sans: "Adwaita Sans", "Liberation Sans", "DejaVu Sans", sans-serif;
+    --mono: "Adwaita Mono", "Liberation Mono", "DejaVu Sans Mono", monospace;
+  }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: #dcdcd5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 8.5in;
+    height: 11in;
+    background: var(--paper);
+    padding: 0.42in 0.52in 0.36in 0.52in;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+  /* Header & Footer */
+  .hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 7.6pt;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .hdr-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .swatch-pair {
+    display: inline-flex;
+    gap: 3px;
+  }
+  .swatch {
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+  }
+  .swatch.g { background: var(--ink); }
+  .swatch.o { background: var(--orange); }
+  .ftr {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 7.2pt;
+    letter-spacing: 0.07em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+  /* Typography */
+  h1 {
+    font-size: 30pt;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    margin-top: 16px;
+    margin-bottom: 7px;
+    color: var(--ink);
+  }
+  .lead {
+    font-size: 10.2pt;
+    line-height: 1.42;
+    color: var(--ink-soft);
+    max-width: 96%;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 12px;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .micro {
+    font-family: var(--mono);
+    font-size: 7pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  p {
+    font-size: 8.6pt;
+    line-height: 1.42;
+    color: var(--ink-soft);
+  }
+  strong {
+    color: var(--ink);
+  }
+  /* Panels & Callouts */
+  .panel {
+    background: var(--sage-bg);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--sage-line);
+  }
+  .callout {
+    background: var(--peach-bg);
+    border-left: 3.5px solid var(--orange);
+    padding: 10px 13px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  .callout-title {
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: var(--orange-deep);
+    margin-bottom: 3px;
+  }
+  .callout p {
+    font-size: 8.1pt;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+  /* Grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+  }
+  /* Numbered Steps */
+  .step-item {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+  }
+  .badge {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 7.8pt;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .badge.o { background: var(--orange-deep); }
+  .step-item h3 {
+    font-size: 9.2pt;
+    font-weight: 700;
+    margin-bottom: 2px;
+    color: var(--ink);
+  }
+  .step-item p {
+    font-size: 7.9pt;
+    line-height: 1.36;
+  }
+  /* Cards */
+  .card {
+    border-top: 1.5px solid var(--sage-line);
+    padding-top: 7px;
+  }
+  .card .num {
+    font-family: var(--mono);
+    font-size: 7.8pt;
+    color: var(--orange-deep);
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .card h3 {
+    font-size: 8.9pt;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .card p {
+    font-size: 7.8pt;
+    line-height: 1.36;
+  }
+  .pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 6.4pt;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 1.5px 5px;
+    border-radius: 2px;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .pill.est { background: var(--peach-bg); color: var(--orange-deep); border: 1px solid var(--peach-line); }
+  .pill.ok { background: var(--sage-mid); color: var(--ink); border: 1px solid var(--sage-line); }
+  .pill.dark { background: var(--ink); color: var(--paper); }
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.6pt;
+    line-height: 1.32;
+    margin-top: 4px;
+  }
+  th {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 6.7pt;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 6px 7px;
+    font-weight: 700;
+  }
+  th.r, td.r { text-align: right; }
+  th.c, td.c { text-align: center; }
+  td {
+    padding: 6px 7px;
+    border-bottom: 1px solid var(--sage-line);
+    vertical-align: top;
+    color: var(--ink-soft);
+  }
+  tr:nth-child(even) td {
+    background: var(--sage-bg);
+  }
+  td.key {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  td.mono {
+    font-family: var(--mono);
+    font-size: 7.1pt;
+    color: var(--ink);
+  }
+  /* Worksheet boxes */
+  .field-box {
+    border: 1px solid var(--sage-line);
+    background: var(--sage-bg);
+    height: 22px;
+    margin-top: 3px;
+  }
+  .field-box.tall { height: 28px; }
+  .ws-cell {
+    height: 22px;
+    border: 1px solid var(--sage-line);
+    background: #F6F9F6;
+  }
+  tr.guide-row td { background: var(--sage-mid) !important; }
+  .box-sm {
+    display: inline-block;
+    width: 100%;
+    height: 17px;
+    background: var(--white);
+    border: 1px solid var(--sage-line);
+  }
+  .small-note {
+    font-size: 7.5pt;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+  .svg-wrap {
+    width: 100%;
+    display: block;
+  }
+  .gate-card {
+    background: var(--sage-bg);
+    border: 1px solid var(--sage-line);
+    border-top: 3px solid var(--ink);
+    padding: 7px 8px;
+  }
+  .gate-card.o { border-top-color: var(--orange-deep); }
+  .gate-card h4 {
+    font-family: var(--mono);
+    font-size: 7.2pt;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .gate-card p {
+    font-size: 7.2pt;
+    line-height: 1.3;
+  }
+  .mass-bar {
+    display: flex;
+    width: 100%;
+    height: 28px;
+    margin: 7px 0 6px 0;
+    font-family: var(--mono);
+    font-size: 8.2pt;
+    font-weight: 700;
+  }
+  .mb-pulp { width: 12.5%; background: var(--orange); color: var(--white); display: flex; align-items: center; justify-content: center; }
+  .mb-prot { width: 31.25%; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; }
+  .mb-bind { width: 56.25%; background: var(--sage-bar); color: var(--ink); display: flex; align-items: center; justify-content: center; }
+  .legend-row {
+    display: flex;
+    font-size: 7.4pt;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .code-chip {
+    font-family: var(--mono);
+    font-size: 6.9pt;
+    background: var(--sage-mid);
+    padding: 1px 4px;
+    border-radius: 2px;
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: OVERVIEW ==================== -->
+<section class="page">
+  <div class="hdr">
+    <div class="hdr-left">
+      <span class="swatch-pair"><span class="swatch g"></span><span class="swatch o"></span></span>
+      <span>SECOND PRESS &nbsp;/&nbsp; PATH TO PRODUCT</span>
+    </div>
+    <div>CONCEPT 0.2</div>
+  </div>
+
+  <h1>Second Press</h1>
+  <p class="lead">Turn clean, fresh kitchen pulp — juicer pulp, nut/oat-milk okara, smoothie pulp, or spent grain — into repeatable flakes and portioned bars. Ship the simple <strong>Core</strong> retrofit kit first so real kitchens can use it before funding the <strong>One</strong> countertop tower.</p>
+
+  <div class="panel" style="padding: 10px 14px 8px 14px;">
+    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+      <span class="micro">TWO-TIER ROLLOUT &nbsp;/&nbsp; STAGE 1 FIRST, STAGE 3 LATER</span>
+      <span class="micro">SOURCE-LOCKED &bull; ZERO VAPORWARE</span>
+    </div>
+    <svg class="svg-wrap" viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+      <!-- Divider -->
+      <line x1="365" y1="8" x2="365" y2="205" stroke="#C5DCD0" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <!-- LEFT: STAGE 1A CORE KIT -->
+      <rect x="8" y="10" width="338" height="172" fill="#E2EDE7" rx="4"/>
+      <text x="20" y="28" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="9" font-weight="700" fill="#163B37">STAGE 1A — SECOND PRESS CORE (SHIPS FIRST)</text>
+      <text x="20" y="40" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.5" fill="#648E81">UNPOWERED • NO UL/FCC • FITS EXISTING AIR FRYER</text>
+
+      <!-- Air fryer ghost outline -->
+      <rect x="26" y="58" width="110" height="106" rx="10" fill="#FCFCF7" stroke="#648E81" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <rect x="42" y="70" width="78" height="14" rx="2" fill="#C5DCD0"/>
+      <circle cx="81" cy="77" r="3" fill="#163B37"/>
+      <text x="81" y="99" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.8" fill="#648E81">YOUR AIR FRYER</text>
+      <!-- Cassette sliding in -->
+      <rect x="35" y="114" width="92" height="10" rx="2" fill="#163B37"/>
+      <rect x="39" y="110" width="84" height="5" rx="1" fill="#F1934E"/>
+      <rect x="74" y="124" width="14" height="4" rx="1" fill="#648E81"/>
+      <text x="81" y="148" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.8" fill="#163B37">2.0 mm SHEET</text>
+      <text x="81" y="157" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.2" fill="#648E81">304 SS + SILICONE</text>
+
+      <!-- Badge 1 -->
+      <circle cx="155" cy="116" r="10" fill="#163B37"/>
+      <text x="155" y="120" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="9" font-weight="700" fill="#FCFCF7">+</text>
+
+      <!-- Manual 4-cavity snap press -->
+      <rect x="176" y="66" width="80" height="98" rx="4" fill="#FCFCF7" stroke="#163B37" stroke-width="1.8"/>
+      <rect x="184" y="74" width="64" height="10" rx="2" fill="#648E81"/>
+      <rect x="211" y="57" width="10" height="17" fill="#163B37"/>
+      <rect x="196" y="53" width="40" height="6" rx="2" fill="#163B37"/>
+      <rect x="188" y="114" width="56" height="4" fill="#163B37"/>
+      <!-- 4 orange bar cubes -->
+      <rect x="190" y="125" width="11" height="22" rx="1.5" fill="#F1934E" stroke="#163B37" stroke-width="1"/>
+      <rect x="204" y="125" width="11" height="22" rx="1.5" fill="#F1934E" stroke="#163B37" stroke-width="1"/>
+      <rect x="218" y="125" width="11" height="22" rx="1.5" fill="#F1934E" stroke="#163B37" stroke-width="1"/>
+      <rect x="232" y="125" width="11" height="22" rx="1.5" fill="#F1934E" stroke="#163B37" stroke-width="1"/>
+      <text x="216" y="159" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.4" fill="#163B37">4 × 40 g PRESS</text>
+
+      <!-- Optional Puck -->
+      <rect x="268" y="84" width="64" height="80" rx="4" fill="#FCFCF7" stroke="#648E81" stroke-width="1.3" stroke-dasharray="3 3"/>
+      <circle cx="300" cy="112" r="19" fill="#163B37"/>
+      <circle cx="300" cy="112" r="13" fill="#EEF3ED"/>
+      <text x="300" y="115" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.5" font-weight="700" fill="#163B37">00:42</text>
+      <text x="300" y="143" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.1" fill="#648E81">CORE+ OPT.</text>
+      <text x="300" y="152" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.1" fill="#C96420">BLE PUCK</text>
+      <text x="177" y="198" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.8" font-weight="700" fill="#163B37">TARGET DTC: $69–$99 (AT SCALE) • NO MAINS HEAT</text>
+
+      <!-- RIGHT: STAGE 3 FLAGSHIP ONE -->
+      <rect x="384" y="10" width="308" height="172" fill="#EEF3ED" stroke="#C5DCD0" stroke-width="1" rx="4"/>
+      <text x="396" y="28" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="9" font-weight="700" fill="#163B37">STAGE 3 — SECOND PRESS ONE (FUTURE TOWER)</text>
+      <text x="396" y="40" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.5" fill="#C96420">REQUIRES UL 1026/ETL + FCC + TOOLING ($58k–$151k NRE)</text>
+
+      <!-- Tower body -->
+      <rect x="468" y="50" width="128" height="122" rx="8" fill="#FCFCF7" stroke="#163B37" stroke-width="2.2"/>
+      <!-- Header OLED strip -->
+      <rect x="478" y="58" width="108" height="22" rx="3" fill="#163B37"/>
+      <circle cx="487" cy="69" r="3" fill="#F1934E"/>
+      <text x="495" y="72" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.5" fill="#FCFCF7">BATCH 04  01:18</text>
+      <circle cx="574" cy="69" r="6" fill="#FCFCF7"/>
+      <line x1="574" y1="69" x2="574" y2="64" stroke="#163B37" stroke-width="1.5"/>
+      <!-- Upper thermal bay -->
+      <rect x="480" y="86" width="104" height="36" rx="2" fill="#FCECE0" stroke="#163B37" stroke-width="1.2"/>
+      <line x1="488" y1="93" x2="576" y2="93" stroke="#C96420" stroke-width="2" stroke-dasharray="6 3"/>
+      <rect x="488" y="106" width="88" height="6" fill="#F1934E"/>
+      <rect x="486" y="112" width="92" height="3" fill="#163B37"/>
+      <text x="532" y="102" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.6" fill="#C96420">DAMPER + PTC + IR</text>
+      <!-- Wet/Dry Firewall -->
+      <rect x="478" y="125" width="108" height="5" fill="#163B37"/>
+      <text x="610" y="129" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6" fill="#163B37">FIREWALL</text>
+      <line x1="588" y1="127" x2="606" y2="127" stroke="#163B37" stroke-width="1"/>
+      <!-- Lower dry hopper + auger -->
+      <rect x="480" y="133" width="46" height="31" rx="2" fill="#E2EDE7" stroke="#163B37" stroke-width="1.2"/>
+      <text x="503" y="151" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.8" fill="#163B37">DRY BIN</text>
+      <rect x="532" y="136" width="52" height="25" rx="2" fill="#C5DCD0" stroke="#163B37" stroke-width="1.2"/>
+      <path d="M538 145 l6 -5 l6 10 l6 -10 l6 10 l6 -10 l6 5" fill="none" stroke="#163B37" stroke-width="1.5"/>
+      <text x="558" y="159" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5" fill="#163B37">AUGER</text>
+      <!-- Catch side label -->
+      <text x="415" y="107" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6" fill="#648E81">CASSETTE</text>
+      <text x="415" y="116" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6" fill="#648E81">DRAWER →</text>
+      <!-- Side callouts -->
+      <text x="610" y="102" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6" fill="#163B37">UPPER WET</text>
+      <text x="610" y="110" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6" fill="#648E81">STEAM HOLD</text>
+      <text x="610" y="149" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6" fill="#163B37">LOWER DRY</text>
+      <text x="610" y="157" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6" fill="#648E81">LOAD CELL</text>
+
+      <!-- Footnote -->
+      <text x="538" y="198" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.8" font-weight="700" fill="#C96420">EST. SMALL-BATCH DTC: $369–$952 (NEEDS SCALE)</text>
+    </svg>
+  </div>
+
+  <div class="grid-2" style="margin-top: 8px; margin-bottom: 10px;">
+    <div class="step-item">
+      <span class="badge">1</span>
+      <div>
+        <h3>Catch clean at the source</h3>
+        <p>Start with washed produce, nut/oat milk okara, or clean fresh spent grain caught directly into a dedicated liner. Mixed waste bins stay out forever. [1, 3]</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <span class="badge">2</span>
+      <div>
+        <h3>Calender a 2.0 mm sheet</h3>
+        <p>Slide the perforated tray under the silicone wiper-bridge to form a repeatable 2.0 mm layer — replacing manual scooping and lift-off tearing. Compare 2 vs 3 mm in Week 2.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <span class="badge">3</span>
+      <div>
+        <h3>Dry, weigh, and log honestly</h3>
+        <p>Dry in your air fryer (Core) or a validated chamber (One). Record mass loss, energy (Wh), and edge-vs-center gap. Neither weight nor humidity proves food safety. [2, 6, 7]</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <span class="badge">4</span>
+      <div>
+        <h3>Keep wet &amp; dry isolated</h3>
+        <p>Move brittle flakes to a clean dry press (Core) or isolated lower hopper (One). Keep consumables open to bulk pantry ingredients — zero chip-locked DRM.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top: 4px;">
+    <div class="callout-title">Why Core Mechanical ships before Second Press One</div>
+    <p>A countertop heated tower triggers <strong>$14k–$33k+</strong> of NRTL safety (UL 1026/ETL) and FCC testing plus <strong>$42k–$118k+</strong> in production molds before you sell unit #1. Core Mechanical skips mains heat and radios completely: you prove real weekly demand, multi-feedstock yields, and 2.0 mm drying physics first — with zero certification bottleneck and honest eat-fresh guidance.</p>
+  </div>
+
+  <div class="panel" style="margin-top: 6px; padding: 9px 12px;">
+    <div class="micro" style="margin-bottom:5px;">MULTI-FEEDSTOCK FUNNEL &nbsp;/&nbsp; CLEAN, DEDICATED SOURCES ONLY</div>
+    <div class="grid-4">
+      <div><strong>Juicer pulp</strong><br><span class="small-note">Carrot, apple, beet. Fibrous stress test for wiper tearing.</span></div>
+      <div><strong>Plant-milk okara</strong><br><span class="small-note">Almond, oat, soy. Smooth, higher native protein; top candidate.</span></div>
+      <div><strong>Smoothie pulp</strong><br><span class="small-note">Higher sugar; sticky release &amp; mold/a<sub>w</sub> check needed.</span></div>
+      <div><strong>Spent grain</strong><br><span class="small-note">Home-brew mash. Ferments fast; gluten allergen tracking.</span></div>
+    </div>
+  </div>
+
+  <p style="font-size:8pt; color: var(--ink); font-weight:700; margin-top:4px;">Discard-only status: Weeks 1–6 builds are mechanical &amp; workflow prototypes. Do not eat, feed to pets, or make shelf-life claims until a qualified food process authority validates the exact recipe, equipment, and storage method.</p>
+
+  <div class="ftr">
+    <span>HOME APPLIANCE DESIGN &nbsp;/&nbsp; CONCEPT 0.2 — PATH TO PRODUCT</span>
+    <span>01 &nbsp;/&nbsp; 08</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2: COMPARISON & HONESTY AUDIT ==================== -->
+<section class="page" style="padding: 0.36in 0.50in 0.34in 0.50in;">
+  <div class="hdr">
+    <div class="hdr-left">
+      <span class="swatch-pair"><span class="swatch g"></span><span class="swatch o"></span></span>
+      <span>SECOND PRESS &nbsp;/&nbsp; ARCHITECTURE EVOLUTION</span>
+    </div>
+    <div>CONCEPT 0.2</div>
+  </div>
+
+  <h1 style="margin-top:11px; margin-bottom:5px; font-size:27pt;">What changed from 0.1</h1>
+  <p class="lead" style="margin-bottom:9px; font-size:9.6pt;">Keep Concept 0.1’s honesty, drop the three-station manual friction, and separate what ships immediately (<strong>Core</strong>) from what must wait for quotes, lab validation, and capital (<strong>One</strong>).</p>
+
+  <table style="font-size:7.2pt; line-height:1.27;">
+    <thead>
+      <tr>
+        <th style="width:15%; padding:4.5px 6px;">Subsystem</th>
+        <th style="width:24%; padding:4.5px 6px;">Concept 0.1 (Bench Rig)</th>
+        <th style="width:30%; padding:4.5px 6px;">Stage 1: Core Kit (Ships First)</th>
+        <th style="width:31%; padding:4.5px 6px;">Stage 3: One Tower (Future Vision)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="key" style="padding:4.2px 6px;">Form factor</td>
+        <td style="padding:4.2px 6px;">3 separate stations (scale cup, box dehydrator, hand press), 4 manual transfers.</td>
+        <td style="padding:4.2px 6px;"><strong>Compact retrofit kit</strong> sized for existing 4–8 qt square air fryers &amp; box dehydrators.</td>
+        <td style="padding:4.2px 6px;">Single vertical tower (~180 × 240 mm) with upper wet bay &amp; lower dry bay.</td>
+      </tr>
+      <tr>
+        <td class="key" style="padding:4.2px 6px;">Pulp spreading</td>
+        <td style="padding:4.2px 6px;">Manual scoop + 3.0 mm lift-off frame + hand-pulled straightedge blade.</td>
+        <td style="padding:4.2px 6px;"><strong>Perforated 304 SS tray</strong> + slide-under 2.0 mm silicone wiper bridge; tool-free rinse.</td>
+        <td style="padding:4.2px 6px;">Self-wiping Process Cassette drawing into upper bay; magnetic catch requires riser fit study.</td>
+      </tr>
+      <tr>
+        <td class="key" style="padding:4.2px 6px;">Thermal + drying</td>
+        <td style="padding:4.2px 6px;">Unmodified box dehydrator fan; edge-vs-center moisture gaps &gt;10 pp flagged.</td>
+        <td style="padding:4.2px 6px;"><strong>Your air fryer’s dehydrate mode</strong> (forced convection). <span class="pill est">No steam damper</span></td>
+        <td style="padding:4.2px 6px;">Closed-damper thermal hold + PTC impingement + quartz Far-IR strip. <span class="pill est">~50% faster TBD</span></td>
+      </tr>
+      <tr>
+        <td class="key" style="padding:4.2px 6px;">Mixing &amp; forming</td>
+        <td style="padding:4.2px 6px;">Manual bowl, hand-weighed dry mix, 4-cavity screw press (40 ± 2 g goal).</td>
+        <td style="padding:4.2px 6px;"><strong>Manual 4-cavity snap-fit press</strong>; simple &amp; easy to wash. Zero auger jamming risk.</td>
+        <td style="padding:4.2px 6px;">Isolated dry hopper + load-cell auto-ratio + low-RPM DC gearmotor auger. <span class="pill est">Wash test Wk 4</span></td>
+      </tr>
+      <tr>
+        <td class="key" style="padding:4.2px 6px;">Control &amp; safety</td>
+        <td style="padding:4.2px 6px;">Paper fault panel; external timer &amp; manual batch log.</td>
+        <td style="padding:4.2px 6px;">Printed intake card &amp; discard rules. Optional <strong>Core+ BLE puck</strong> logs time/mass.</td>
+        <td style="padding:4.2px 6px;">Deterministic <strong>ESP32-S3</strong> FSM (code ready!), reed interlocks, NVS power-loss lock, rotary OLED.</td>
+      </tr>
+      <tr>
+        <td class="key" style="padding:4.2px 6px;">Feedstocks</td>
+        <td style="padding:4.2px 6px;">Carrot pulp only.</td>
+        <td style="padding:4.2px 6px;">Multi-profile: juicer pulp, nut/oat/soy okara, smoothie pulp, spent grain.</td>
+        <td style="padding:4.2px 6px;">Multi-profile + optional keyed non-food craft cassette (separate frame geometry).</td>
+      </tr>
+      <tr>
+        <td class="key" style="padding:4.2px 6px;">Consumables</td>
+        <td style="padding:4.2px 6px;">User buys own ingredients.</td>
+        <td style="padding:4.2px 6px;"><strong>100% open</strong> to bulk pantry protein &amp; binders. Zero DRM lock-in.</td>
+        <td style="padding:4.2px 6px;">Open hopper + optional Stage 2 validated low-a<sub>w</sub> refill packs (separate food compliance).</td>
+      </tr>
+      <tr>
+        <td class="key" style="padding:4.2px 6px;">Compliance</td>
+        <td style="padding:4.2px 6px;">None (internal bench demo).</td>
+        <td style="padding:4.2px 6px;"><span class="pill ok">Food-contact docs only</span> (Core Mech). Core+ puck adds FCC Part 15 SDoC.</td>
+        <td style="padding:4.2px 6px;"><span class="pill est">High hurdle</span> UL 1026/ETL + FUS + FCC Part 15 + annual NRTL fees.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top:10px; margin-bottom:3px; font-size:11pt;">Five unverified claims caught before spending tooling money</h2>
+  <p style="margin-bottom:6px; font-size:7.8pt;">Pitch drafts tend to compress real engineering trade-offs. Concept 0.2 tracks each gap explicitly as a test or quote requirement:</p>
+
+  <div class="grid-2" style="gap: 8px 14px;">
+    <div class="card" style="padding-top:5px;">
+      <h3 style="font-size:8.4pt;"><span class="num">01</span>"$65–$85 BOM / $279 retail"</h3>
+      <p style="font-size:7.4pt;">Adding chassis, thermal chamber, auger barrel, UR-recognized PSU, sensors, packaging, freight, and amortized molds puts realistic One direct COGS at <strong>$99.50–$196.50</strong> <span class="pill est">ESTIMATE</span> before markup. See page 6.</p>
+    </div>
+    <div class="card" style="padding-top:5px;">
+      <h3 style="font-size:8.4pt;"><span class="num">02</span>"Dry sensors stop when safe"</h3>
+      <p style="font-size:7.4pt;">Mass stability (<em>dM/dt → 0</em>) and exhaust RH differential compare runs — they <strong>cannot</strong> measure internal water activity (a<sub>w</sub>), mold spores, or toxins. Validated recipes still need a process authority.</p>
+    </div>
+    <div class="card" style="padding-top:5px;">
+      <h3 style="font-size:8.4pt;"><span class="num">03</span>"2.0 mm cuts dry time ~50%"</h3>
+      <p style="font-size:7.4pt;">Thinner sheets cut diffusion distance, which helps speed, <em>but</em> reduce capacity by <strong>33% per tray</strong> (30 → 20 mL at 100×100 mm). Measure exact dry time and kWh in Week 3 before promising speed.</p>
+    </div>
+    <div class="card" style="padding-top:5px;">
+      <h3 style="font-size:8.4pt;"><span class="num">04</span>"Auger &amp; universal magnetic dock"</h3>
+      <p style="font-size:7.4pt;">Nut-butter/protein dough packs tightly into screw roots (tough 30-sec wash!). And juicer chutes vary wildly in height and angle. Test a manual press vs. auger in Week 4; use a loose catch liner in Core.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:9px; margin-bottom:8px; padding:8px 11px;">
+    <div class="callout-title" style="font-size:8.2pt;">05 — Nuance check: Pet treats are lighter regulation — NOT zero regulation</div>
+    <p style="font-size:7.5pt; line-height:1.34;">When a customer uses a hardware tool to make homemade dog biscuits with their own ingredients, they act as a home cook. If <strong>you</strong> ever manufacture or sell finished pet treats (or packaged pet mix), they are legally <strong>animal feed</strong> — not cottage food — regulated by FDA CVM (free facility registration, 21 CFR Part 507 CGMPs, GRAS/AAFCO ingredients, no drug claims) plus state Dept. of Agriculture feed licenses, per-SKU fees, and guaranteed analysis labels. [10]</p>
+  </div>
+
+  <div class="panel" style="margin-top:0; margin-bottom:6px; padding:8px 11px;">
+    <div class="micro" style="margin-bottom:4px;">WHO BUYS STAGE 1 FIRST? &nbsp;/&nbsp; TEST REAL DEMAND BEFORE ONE</div>
+    <div class="grid-3">
+      <div><strong style="font-size:8pt;">Plant-milk makers</strong><br><span class="small-note" style="font-size:7.1pt;">Almond Cow / Nama / Soyabella owners producing uniform okara weekly — likely higher repeat yield than sporadic juicers.</span></div>
+      <div><strong style="font-size:8pt;">Daily cold-press juicers</strong><br><span class="small-note" style="font-size:7.1pt;">Already paid $200–$600 for a juicer and feel guilt tossing bowls of carrot/apple fiber.</span></div>
+      <div><strong style="font-size:8pt;">Tinkerers &amp; dog owners</strong><br><span class="small-note" style="font-size:7.1pt;">Air-fryer owners who want tidy 2 mm sheets for homemade dehydrated snacks or biscuits (refrigerated / fresh!).</span></div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <span>HOME APPLIANCE DESIGN &nbsp;/&nbsp; UNQUOTED TARGETS CLEARLY FLAGGED</span>
+    <span>02 &nbsp;/&nbsp; 08</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3: CORE CASSETTE CAD ==================== -->
+<section class="page">
+  <div class="hdr">
+    <div class="hdr-left">
+      <span class="swatch-pair"><span class="swatch g"></span><span class="swatch o"></span></span>
+      <span>SECOND PRESS &nbsp;/&nbsp; MECHANICAL PROTOTYPE</span>
+    </div>
+    <div>CONCEPT 0.2</div>
+  </div>
+
+  <h1>The first part to build</h1>
+  <p class="lead">Start with a <strong>100 × 100 mm</strong> test coupon to compare 2.0 mm vs. 3.0 mm spreading at room temperature, then scale to the <strong>170 × 170 mm</strong> full cassette (184 × 184 mm outer) sized for most square air fryers. Source: <span class="code-chip">cad/core_cassette_params.json</span></p>
+
+  <div class="panel" style="padding: 10px 14px;">
+    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+      <span class="micro">01 &nbsp;/&nbsp; EXPLODED ASSEMBLY (PARAMETRIC FREECAD SCRIPT READY)</span>
+      <span class="micro">184 × 184 mm OUTER &nbsp;/&nbsp; 2.0 mm GAP</span>
+    </div>
+    <svg class="svg-wrap" viewBox="0 0 700 228" xmlns="http://www.w3.org/2000/svg">
+      <!-- Subtle isometric grid lines -->
+      <defs>
+        <pattern id="isoDots" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="0.8" fill="#C5DCD0"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="440" height="224" fill="#EEF3ED"/>
+      <rect x="0" y="0" width="440" height="224" fill="url(#isoDots)"/>
+
+      <!-- Part A: Bottom perforated tray -->
+      <g transform="translate(0, 8)">
+        <polygon points="215,134 360,168 215,204 70,168" fill="#C5DCD0" stroke="#163B37" stroke-width="1.8"/>
+        <polygon points="70,168 215,204 215,212 70,176" fill="#648E81" stroke="#163B37" stroke-width="1.5"/>
+        <polygon points="215,204 360,168 360,176 215,212" fill="#8FB0A4" stroke="#163B37" stroke-width="1.5"/>
+        <!-- Pull tab front-left -->
+        <polygon points="116,180 156,190 135,202 95,192" fill="#648E81" stroke="#163B37" stroke-width="1.4"/>
+        <!-- Orange 2mm pulp layer preview -->
+        <polygon points="215,142 332,168 215,194 98,168" fill="#F1934E" stroke="#C96420" stroke-width="1"/>
+        <!-- Perforation dots -->
+        <g fill="#FCFCF7" opacity="0.72">
+          <circle cx="155" cy="168" r="1.8"/><circle cx="175" cy="163" r="1.8"/><circle cx="195" cy="158" r="1.8"/><circle cx="215" cy="153" r="1.8"/>
+          <circle cx="175" cy="173" r="1.8"/><circle cx="195" cy="168" r="1.8"/><circle cx="215" cy="163" r="1.8"/><circle cx="235" cy="158" r="1.8"/>
+          <circle cx="195" cy="178" r="1.8"/><circle cx="215" cy="173" r="1.8"/><circle cx="235" cy="168" r="1.8"/><circle cx="255" cy="163" r="1.8"/>
+          <circle cx="215" cy="183" r="1.8"/><circle cx="235" cy="178" r="1.8"/><circle cx="255" cy="173" r="1.8"/><circle cx="275" cy="168" r="1.8"/>
+        </g>
+      </g>
+
+      <!-- Vertical guide lines -->
+      <line x1="70" y1="108" x2="70" y2="174" stroke="#648E81" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="360" y1="108" x2="360" y2="174" stroke="#648E81" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="215" y1="142" x2="215" y2="202" stroke="#648E81" stroke-width="1" stroke-dasharray="3 3"/>
+
+      <!-- Part B: Rail frame -->
+      <g transform="translate(0, -6)">
+        <polygon points="215,82 360,116 215,152 70,116" fill="none" stroke="#163B37" stroke-width="10"/>
+        <polygon points="215,82 360,116 215,152 70,116" fill="none" stroke="#8FB0A4" stroke-width="7"/>
+        <polygon points="215,74 360,108 215,144 70,108" fill="none" stroke="#163B37" stroke-width="1.6"/>
+        <polygon points="215,84 334,112 215,140 96,112" fill="none" stroke="#163B37" stroke-width="1.4"/>
+      </g>
+
+      <!-- Part C: Self-wiping bridge + silicone blade -->
+      <g transform="translate(0, -24)">
+        <!-- Hanging blade -->
+        <polygon points="158,66 286,96 286,112 158,82" fill="#F1934E" stroke="#163B37" stroke-width="1.5"/>
+        <!-- Bridge top bar (overlapping both rails) -->
+        <polygon points="140,42 308,82 292,90 124,50" fill="#163B37" stroke="#163B37" stroke-width="1.4"/>
+        <polygon points="124,50 292,90 292,102 124,62" fill="#648E81" stroke="#163B37" stroke-width="1.4"/>
+        <polygon points="292,90 308,82 308,94 292,102" fill="#355853" stroke="#163B37" stroke-width="1.4"/>
+        <!-- Grip ticks -->
+        <line x1="175" y1="54" x2="185" y2="49" stroke="#FCFCF7" stroke-width="1.3"/>
+        <line x1="188" y1="57" x2="198" y2="52" stroke="#FCFCF7" stroke-width="1.3"/>
+        <line x1="201" y1="60" x2="211" y2="55" stroke="#FCFCF7" stroke-width="1.3"/>
+        <line x1="214" y1="63" x2="224" y2="58" stroke="#FCFCF7" stroke-width="1.3"/>
+        <line x1="227" y1="66" x2="237" y2="61" stroke="#FCFCF7" stroke-width="1.3"/>
+        <text x="215" y="128" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.5" fill="#C96420" font-weight="700">2.0 mm GAP ↓</text>
+      </g>
+
+      <!-- Callout lines to right column -->
+      <line x1="308" y1="58" x2="458" y2="42" stroke="#163B37" stroke-width="1.3"/>
+      <circle cx="468" cy="42" r="10" fill="#163B37"/>
+      <text x="468" y="45.5" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="9" font-weight="700" fill="#FCFCF7">C</text>
+      <text x="486" y="40" font-size="11" font-weight="700" fill="#163B37">Self-wiping bridge</text>
+      <text x="486" y="53" font-size="8.7" fill="#355853">Platinum silicone blade over 304 SS</text>
+      <text x="486" y="65" font-size="8.7" fill="#355853">rod. Sets repeatable 2.0 mm height</text>
+      <text x="486" y="77" font-size="8.7" fill="#355853">and pops off tool-free for washing.</text>
+
+      <line x1="358" y1="108" x2="458" y2="112" stroke="#163B37" stroke-width="1.3"/>
+      <circle cx="468" cy="112" r="10" fill="#163B37"/>
+      <text x="468" y="115.5" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="9" font-weight="700" fill="#FCFCF7">B</text>
+      <text x="486" y="110" font-size="11" font-weight="700" fill="#163B37">Sliding rail frame</text>
+      <text x="486" y="123" font-size="8.7" fill="#355853">7 mm walls, 8 mm tall, 0.4 mm/side</text>
+      <text x="486" y="135" font-size="8.7" fill="#355853">clearance. High-temp polymer in prod</text>
+      <text x="486" y="147" font-size="8.7" fill="#355853">(HDT ≥ 110 °C). No hidden hinges.</text>
+
+      <line x1="360" y1="178" x2="458" y2="178" stroke="#163B37" stroke-width="1.3"/>
+      <circle cx="468" cy="178" r="10" fill="#163B37"/>
+      <text x="468" y="181.5" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="9" font-weight="700" fill="#FCFCF7">A</text>
+      <text x="486" y="176" font-size="11" font-weight="700" fill="#163B37">Perforated drying tray</text>
+      <text x="486" y="189" font-size="8.7" fill="#355853">304 stainless steel, 1.8 mm holes on</text>
+      <text x="486" y="201" font-size="8.7" fill="#355853">4.5 mm pitch so air hits both faces.</text>
+      <text x="486" y="213" font-size="8.7" fill="#355853">Test okara seep-through in Week 2.</text>
+    </svg>
+  </div>
+
+  <div class="grid-3" style="margin-top:8px;">
+    <div class="card">
+      <h3><span class="num">01</span>Air-fryer fit check</h3>
+      <p><strong>184 × 184 mm</strong> outer fits 4–8 qt square baskets &amp; box dehydrators — <em>too wide</em> for 140 mm dual-zone slots (future rectangular SKU).</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">02</span>Verify gap by hand</h3>
+      <p>Never trust slicer height alone. Check finished blade-to-tray clearance with feeler gauges or a steel pin before Week 2 trials.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">03</span>Clean release &amp; wash</h3>
+      <p>Target <strong>&lt; 2 min</strong> tool-free rinse, zero residue in corners or holes. Inspect silicone blade edge for torn carrot fibers.</p>
+    </div>
+  </div>
+
+  <h2>Calculated geometry &amp; basket clearance (from core_cassette_freecad.py)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Configuration</th>
+        <th class="c">Opening (mm)</th>
+        <th class="c">Outer (mm)</th>
+        <th class="r">Vol @ 2.0 mm</th>
+        <th class="r">Vol @ 3.0 mm</th>
+        <th class="c">Est. trays / 4 bars*</th>
+        <th>Flat-area fit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="key">Week 2 test coupon</td>
+        <td class="c mono">100 × 100</td>
+        <td class="c mono">114 × 114</td>
+        <td class="r mono">20.0 mL</td>
+        <td class="r mono">30.0 mL</td>
+        <td class="c mono">~5.9</td>
+        <td>Bench coupon only</td>
+      </tr>
+      <tr>
+        <td class="key">Full Core cassette</td>
+        <td class="c mono">170 × 170</td>
+        <td class="c mono">184 × 184</td>
+        <td class="r mono">57.8 mL</td>
+        <td class="r mono">86.7 mL</td>
+        <td class="c mono">~2.0</td>
+        <td>Fits 195 / 215 / 240 mm; <strong>too wide</strong> for 140×220</td>
+      </tr>
+      <tr>
+        <td class="key">Concept 0.1 reference</td>
+        <td class="c mono">200 × 200</td>
+        <td class="c mono">214 × 214</td>
+        <td class="r mono">80.0 mL</td>
+        <td class="r mono">120.0 mL</td>
+        <td class="c mono">~1.5</td>
+        <td>Tight on compact 4-qt (195 mm)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small-note" style="margin-top:4px;">*Illustrative only: assumes 4 bars × 5 g flakes = 20 g dry, <strong>unverified</strong> 18% dry recovery (~111 g wet pulp) at 0.95 g/mL. Replace with measured Week 1 &amp; Week 3 values in <span class="code-chip">core_cassette_params.json</span>.</p>
+
+  <!-- Visual fit comparison strip -->
+  <div class="panel" style="margin-top:10px; padding:9px 12px;">
+    <div class="micro" style="margin-bottom:5px;">184 × 184 mm CASSETTE FOOTPRINT vs. COMMON APPLIANCE FLOORS (TO SCALE)</div>
+    <svg class="svg-wrap" viewBox="0 0 680 104" xmlns="http://www.w3.org/2000/svg">
+      <!-- Scale: 1mm = 0.30px -->
+      <!-- 1. Compact 4qt 195x195 -->
+      <rect x="20" y="14" width="58.5" height="58.5" fill="#FCFCF7" stroke="#163B37" stroke-width="1.4"/>
+      <rect x="21.6" y="15.6" width="55.2" height="55.2" fill="#E2EDE7" stroke="#163B37" stroke-width="1"/>
+      <text x="49" y="45" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.8" font-weight="700" fill="#163B37">FITS</text>
+      <text x="49" y="92" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.6" fill="#355853">4-QT (195×195)</text>
+      <!-- 2. Standard 5-8qt 215x215 -->
+      <rect x="175" y="11" width="64.5" height="64.5" fill="#FCFCF7" stroke="#163B37" stroke-width="1.4"/>
+      <rect x="179.6" y="15.6" width="55.2" height="55.2" fill="#E2EDE7" stroke="#163B37" stroke-width="1"/>
+      <text x="207" y="45" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.8" font-weight="700" fill="#163B37">FITS</text>
+      <text x="207" y="92" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.6" fill="#355853">5–8 QT (215×215)</text>
+      <!-- 3. Dual-zone 140x220 -->
+      <rect x="348" y="10" width="42" height="66" fill="#FCFCF7" stroke="#C96420" stroke-width="1.4"/>
+      <rect x="341.4" y="15.6" width="55.2" height="55.2" fill="#FCECE0" fill-opacity="0.7" stroke="#C96420" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <text x="369" y="45" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.2" font-weight="700" fill="#C96420">TOO WIDE</text>
+      <text x="369" y="92" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.6" fill="#C96420">DUAL-ZONE (140×220)</text>
+      <!-- 4. Box dehydrator 240x240 -->
+      <rect x="520" y="7" width="72" height="72" fill="#FCFCF7" stroke="#163B37" stroke-width="1.4"/>
+      <rect x="528.4" y="15.4" width="55.2" height="55.2" fill="#E2EDE7" stroke="#163B37" stroke-width="1"/>
+      <text x="556" y="45" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.8" font-weight="700" fill="#163B37">FITS</text>
+      <text x="556" y="92" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.6" fill="#355853">DEHYDRATOR (240×240)</text>
+    </svg>
+  </div>
+
+  <div class="callout" style="margin-top:8px;">
+    <div class="callout-title">Prototype heat warning: 3D prints stay out of hot air fryers</div>
+    <p>PLA softens around ~60 °C and standard PETG softens ~75–80 °C — and neither is certified food-contact safe. Use 3D-printed parts strictly for <strong>room-temperature, discard-only spreading tests (Week 2)</strong>. For Week 3 heated drying trials, use perforated <strong>304 stainless steel + silicone</strong>.</p>
+  </div>
+
+  <div class="ftr">
+    <span>HOME APPLIANCE DESIGN &nbsp;/&nbsp; PARAMETRIC CAD: cad/core_cassette_freecad.py</span>
+    <span>03 &nbsp;/&nbsp; 08</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4: FOOD SAFETY & a_w ==================== -->
+<section class="page">
+  <div class="hdr">
+    <div class="hdr-left">
+      <span class="swatch-pair"><span class="swatch g"></span><span class="swatch o"></span></span>
+      <span>SECOND PRESS &nbsp;/&nbsp; FOOD SAFETY &amp; WATER ACTIVITY</span>
+    </div>
+    <div>CONCEPT 0.2</div>
+  </div>
+
+  <h1>What goes into a bar?</h1>
+  <p class="lead">Drying removes water; it concentrates the protein already in the pulp but adds zero new protein. Water activity (<strong>a<sub>w</sub></strong>) — not feel or dryness on the surface — governs whether microbes can grow.</p>
+
+  <div class="panel" style="padding:10px 14px;">
+    <div class="micro">DESIGN EXAMPLE (CONCEPT 0.1 BASELINE) &nbsp;/&nbsp; ONE 40 g BAR BY MASS</div>
+    <div class="mass-bar">
+      <div class="mb-pulp">5 g</div>
+      <div class="mb-prot">12.5 g</div>
+      <div class="mb-bind">22.5 g</div>
+    </div>
+    <div class="legend-row">
+      <div style="width:12.5%;"><strong>Pulp flakes</strong></div>
+      <div style="width:31.25%;"><strong>Protein ingredient</strong></div>
+      <div style="width:56.25%;"><strong>Binder &amp; other ingredients</strong></div>
+    </div>
+    <p class="small-note">At 80% protein by weight, 12.5 g supplies 10 g protein per bar. Four bars need 20 g dry flakes. <strong>Note:</strong> Dynamic dosing on <em>One</em> scales protein + binder to recovered flake mass — recipe safety still needs process authority testing.</p>
+  </div>
+
+  <h2>Water activity (a<sub>w</sub>) — the real boundary for shelf stability</h2>
+  <div class="panel" style="padding:10px 14px 8px 14px;">
+    <svg class="svg-wrap" viewBox="0 0 680 108" xmlns="http://www.w3.org/2000/svg">
+      <!-- Bar zones: 0.00 -> 1.00 across x=20..660 (width 640) -->
+      <!-- 0.00 - 0.60: width 384 -->
+      <rect x="20" y="24" width="384" height="32" fill="#E2EDE7" stroke="#163B37" stroke-width="1.3"/>
+      <!-- 0.60 - 0.65: width 32 -->
+      <rect x="404" y="24" width="32" height="32" fill="#BCD7C9" stroke="#163B37" stroke-width="1.3"/>
+      <!-- 0.65 - 0.85: width 128 -->
+      <rect x="436" y="24" width="128" height="32" fill="#FCECE0" stroke="#C96420" stroke-width="1.3"/>
+      <!-- 0.85 - 1.00: width 96 -->
+      <rect x="564" y="24" width="96" height="32" fill="#F1934E" stroke="#163B37" stroke-width="1.3"/>
+
+      <!-- Zone labels -->
+      <text x="212" y="40" text-anchor="middle" font-size="9" font-weight="700" fill="#163B37">NO MICROBIAL GROWTH</text>
+      <text x="212" y="51" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.8" fill="#355853">Pathogens can still SURVIVE!</text>
+      <text x="420" y="16" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.2" fill="#163B37">0.60–0.65</text>
+      <text x="500" y="40" text-anchor="middle" font-size="8.6" font-weight="700" fill="#C96420">MOLD &amp; YEAST ZONE</text>
+      <text x="500" y="51" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.5" fill="#163B37">Wet honey pushes here</text>
+      <text x="612" y="40" text-anchor="middle" font-size="8.2" font-weight="700" fill="#163B37">BACTERIA</text>
+      <text x="612" y="51" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.2" fill="#163B37">incl. C. bot.*</text>
+
+      <!-- Axis ticks -->
+      <line x1="20" y1="62" x2="660" y2="62" stroke="#163B37" stroke-width="1.2"/>
+      <line x1="20" y1="56" x2="20" y2="66" stroke="#163B37" stroke-width="1.2"/>
+      <line x1="404" y1="56" x2="404" y2="68" stroke="#163B37" stroke-width="1.6"/>
+      <line x1="436" y1="56" x2="436" y2="66" stroke="#163B37" stroke-width="1.2"/>
+      <line x1="564" y1="56" x2="564" y2="68" stroke="#C96420" stroke-width="1.8"/>
+      <line x1="660" y1="56" x2="660" y2="66" stroke="#163B37" stroke-width="1.2"/>
+
+      <text x="20" y="79" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.5" fill="#163B37">0.00</text>
+      <text x="404" y="79" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.5" font-weight="700" fill="#163B37">0.60</text>
+      <text x="436" y="79" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.2" fill="#355853">0.65</text>
+      <text x="564" y="79" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.5" font-weight="700" fill="#C96420">0.85</text>
+      <text x="660" y="79" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.5" fill="#163B37">1.00</text>
+
+      <text x="404" y="96" text-anchor="middle" font-size="7" fill="#355853">Typical long-term shelf-stable target (lab verified)</text>
+      <text x="564" y="96" text-anchor="middle" font-size="7" fill="#C96420">FDA shelf-stable boundary*</text>
+    </svg>
+    <p class="small-note">*Standard dried fruit at <strong>a<sub>w</sub> ≤ 0.85</strong> avoids LACF/AF filing (21 CFR 108/113/114), yet molds still grow down to ~0.61–0.65 and vegetative pathogens survive even below 0.60. Always measure <strong>equilibrated</strong> a<sub>w</sub> after mixing binder + flakes. [6, 11]</p>
+  </div>
+
+  <h2>Phase-by-phase claims &amp; regulatory scope (U.S. overview — not legal advice)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:21%;">What you sell / ship</th>
+        <th style="width:31%;">Allowed honest claim (once validated)</th>
+        <th style="width:26%;">Rules triggered</th>
+        <th style="width:22%;">Refuse to claim</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="key">Stage 1A: Core Mech<br><span class="micro">Hardware only</span></td>
+        <td>Spreads clean fresh pulp to 2.0 mm for your air fryer; dishwasher-safe parts; follow tested recipes &amp; refrigerate fresh batches.</td>
+        <td>Food-contact material docs (21 CFR 304 SS, silicone, polymer). <strong>No UL, FCC, or FDA food reg.</strong></td>
+        <td>"Kills pathogens", "30-day shelf life", "safe for scraps".</td>
+      </tr>
+      <tr>
+        <td class="key">Stage 2: Optional Refill Packs<br><span class="micro">Human food</span></td>
+        <td>Only what your licensed co-packer &amp; process authority verify on printed packs; Big-9 allergen labels.</td>
+        <td>FDA food facility reg, <strong>21 CFR 117</strong> cGMP / Preventive Controls, state rules.</td>
+        <td>Extending approval to home swaps (e.g. wet honey).</td>
+      </tr>
+      <tr>
+        <td class="key">Finished Pet Treats<br><span class="micro">If sold as feed</span></td>
+        <td>"Intermittent/supplemental feeding only" + guaranteed analysis (protein/fat/fiber/moisture).</td>
+        <td><strong>FDA CVM / 21 CFR 507</strong> + AAFCO + state feed license &amp; per-SKU fees (NOT cottage food).</td>
+        <td>Any medical/drug claim ("cures joint pain").</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">A dry surface cannot tell you whether the center is safe.</div>
+    <p>Every batch needs source control (clean produce/okara, zero mixed bin waste), timely intake, verified cleaning/allergen separation, and independent validation before consumption. Refrigerated eat-fresh guidance is the honest Stage 1 baseline — ambient shelf-stable profiles unlock only after a process authority signs off in writing. [1–3, 5–7]</p>
+  </div>
+
+  <div style="margin-top:8px;">
+    <div class="micro" style="margin-bottom:4px;">EVIDENCE &amp; COMPLIANCE REFERENCES &nbsp;/&nbsp; [1–7] FROM CONCEPT 0.1, [8–11] ADDED 0.2</div>
+    <div class="grid-2" style="gap: 3px 16px; font-size: 7.3pt; line-height: 1.36; color: var(--ink-soft);">
+      <div><strong>[1]</strong> FDA &bull; Selecting and serving produce safely</div>
+      <div><strong>[7]</strong> K-State Extension &bull; Working with a process authority</div>
+      <div><strong>[2]</strong> UMN Extension &bull; Dehydrating produce safely</div>
+      <div><strong>[8]</strong> UL 1026 / UL 1082 &bull; NRTL electric cooking appliance listing</div>
+      <div><strong>[3]</strong> CDC &bull; Staph food poisoning &amp; heat-stable toxin</div>
+      <div><strong>[9]</strong> FCC Part 15 Subpart B &bull; Host SDoC (pre-certified ESP32-S3)</div>
+      <div><strong>[4]</strong> Kausar et al. (2025) &bull; Apple &amp; carrot pulp in bars*</div>
+      <div><strong>[10]</strong> FDA CVM / 21 CFR 507 / AAFCO &bull; Animal feed &amp; pet treats</div>
+      <div><strong>[5]</strong> FDA &bull; Allergen removal from food-contact surfaces</div>
+      <div><strong>[11]</strong> FDA 21 CFR 108/113/114/117 &bull; Dried foods &amp; cGMP rules</div>
+      <div><strong>[6]</strong> UMN Extension &bull; Water activity in mixed foods</div>
+      <div style="font-style:italic;">*Study [4] used dried pulp; does not validate a home appliance.</div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <span>HOME APPLIANCE DESIGN &nbsp;/&nbsp; CHECK LOCAL STATE RULES BEFORE SELLING FOOD</span>
+    <span>04 &nbsp;/&nbsp; 08</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5: FAIL-CLOSED FIRMWARE ==================== -->
+<section class="page">
+  <div class="hdr">
+    <div class="hdr-left">
+      <span class="swatch-pair"><span class="swatch g"></span><span class="swatch o"></span></span>
+      <span>SECOND PRESS &nbsp;/&nbsp; FAIL-CLOSED CONTROL LOGIC</span>
+    </div>
+    <div>CONCEPT 0.2</div>
+  </div>
+
+  <h1>Deterministic fail-closed firmware</h1>
+  <p class="lead">Concept 0.1’s paper fault panel is now real, tested code: a zero-dependency Python simulator (<span class="code-chip">firmware/state_machine.py</span>) mirrored 1:1 in zero-allocation C++17 (<span class="code-chip">firmware/esp32_s3/batch_fsm.cpp</span>) ready for Week 5 ESP32-S3 hardware.</p>
+
+  <div class="panel" style="padding:10px 12px;">
+    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+      <span class="micro">BATCH STATE MACHINE &nbsp;/&nbsp; 7 STATES &bull; 100% TESTED IN PYTHON &amp; COMPILED WITH G++ -WERROR</span>
+      <span class="micro">NO AUTO-RESTART</span>
+    </div>
+    <svg class="svg-wrap" viewBox="0 0 700 222" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#163B37"/>
+        </marker>
+        <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#C96420"/>
+        </marker>
+      </defs>
+
+      <!-- Main happy-path row -->
+      <!-- IDLE -->
+      <rect x="8" y="34" width="76" height="44" rx="4" fill="#FCFCF7" stroke="#163B37" stroke-width="1.8"/>
+      <text x="46" y="53" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="8.2" font-weight="700" fill="#163B37">IDLE</text>
+      <text x="46" y="66" text-anchor="middle" font-size="6.6" fill="#648E81">heater OFF</text>
+
+      <!-- Arrow 1 -->
+      <line x1="84" y1="56" x2="108" y2="56" stroke="#163B37" stroke-width="1.5" marker-end="url(#arr)"/>
+      <text x="97" y="27" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.6" fill="#355853">≥ 1 g</text>
+
+      <!-- INTAKE_OPEN -->
+      <rect x="110" y="34" width="96" height="44" rx="4" fill="#E2EDE7" stroke="#163B37" stroke-width="1.8"/>
+      <text x="158" y="53" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="8" font-weight="700" fill="#163B37">INTAKE_OPEN</text>
+      <text x="158" y="66" text-anchor="middle" font-size="6.6" fill="#355853">clock starts</text>
+
+      <!-- Arrow 2 -->
+      <line x1="206" y1="56" x2="230" y2="56" stroke="#163B37" stroke-width="1.5" marker-end="url(#arr)"/>
+      <text x="219" y="27" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.4" fill="#355853">close+lid</text>
+
+      <!-- STAGE1_HOLD -->
+      <rect x="232" y="34" width="96" height="44" rx="4" fill="#FCECE0" stroke="#163B37" stroke-width="1.8"/>
+      <text x="280" y="53" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="8" font-weight="700" fill="#163B37">STAGE1_HOLD</text>
+      <text x="280" y="66" text-anchor="middle" font-size="6.6" fill="#C96420">heater ON</text>
+
+      <!-- Arrow 3 -->
+      <line x1="328" y1="56" x2="352" y2="56" stroke="#163B37" stroke-width="1.5" marker-end="url(#arr)"/>
+      <text x="341" y="27" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.4" fill="#355853">hold ok</text>
+
+      <!-- STAGE2_DRY -->
+      <rect x="354" y="34" width="96" height="44" rx="4" fill="#FCECE0" stroke="#163B37" stroke-width="1.8"/>
+      <text x="402" y="53" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="8" font-weight="700" fill="#163B37">STAGE2_DRY</text>
+      <text x="402" y="66" text-anchor="middle" font-size="6.6" fill="#C96420">heater ON</text>
+
+      <!-- Arrow 4 -->
+      <line x1="450" y1="56" x2="474" y2="56" stroke="#163B37" stroke-width="1.5" marker-end="url(#arr)"/>
+      <text x="463" y="27" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.4" fill="#355853">curve end</text>
+
+      <!-- READY_TO_DROP -->
+      <rect x="476" y="34" width="104" height="44" rx="4" fill="#163B37" stroke="#163B37" stroke-width="1.8"/>
+      <text x="528" y="53" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.7" font-weight="700" fill="#FCFCF7">READY_TO_DROP</text>
+      <text x="528" y="66" text-anchor="middle" font-size="6.6" fill="#F1934E">CHUTE UNLOCKED</text>
+
+      <!-- Arrow 5 -->
+      <line x1="580" y1="56" x2="604" y2="56" stroke="#163B37" stroke-width="1.5" marker-end="url(#arr)"/>
+      <text x="593" y="27" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.4" fill="#355853">done</text>
+
+      <!-- COMPLETE -->
+      <rect x="606" y="34" width="84" height="44" rx="4" fill="#C5DCD0" stroke="#163B37" stroke-width="1.8"/>
+      <text x="648" y="53" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="8" font-weight="700" fill="#163B37">COMPLETE</text>
+      <text x="648" y="66" text-anchor="middle" font-size="6.6" fill="#355853">chute LOCKED</text>
+
+      <!-- Fault arrows down into DISCARD_LOCKED -->
+      <line x1="158" y1="78" x2="158" y2="128" stroke="#C96420" stroke-width="1.4" stroke-dasharray="4 2"/>
+      <line x1="280" y1="78" x2="280" y2="128" stroke="#C96420" stroke-width="1.4" stroke-dasharray="4 2"/>
+      <line x1="402" y1="78" x2="402" y2="128" stroke="#C96420" stroke-width="1.4" stroke-dasharray="4 2"/>
+      <line x1="528" y1="78" x2="528" y2="128" stroke="#C96420" stroke-width="1.4" stroke-dasharray="4 2"/>
+      <line x1="158" y1="128" x2="528" y2="128" stroke="#C96420" stroke-width="1.4"/>
+      <line x1="340" y1="128" x2="340" y2="146" stroke="#C96420" stroke-width="1.8" marker-end="url(#arrO)"/>
+
+      <!-- Labels on drop arrows with crisp pill masks -->
+      <rect x="122" y="94" width="72" height="22" rx="2" fill="#EEF3ED"/>
+      <text x="158" y="103" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.9" fill="#C96420" font-weight="700">late refill /</text>
+      <text x="158" y="112" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.9" fill="#C96420" font-weight="700">timeout</text>
+
+      <rect x="242" y="94" width="76" height="22" rx="2" fill="#EEF3ED"/>
+      <text x="280" y="103" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.9" fill="#C96420" font-weight="700">temp &lt; floor /</text>
+      <text x="280" y="112" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.9" fill="#C96420" font-weight="700">lid open</text>
+
+      <rect x="366" y="94" width="72" height="22" rx="2" fill="#EEF3ED"/>
+      <text x="402" y="103" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.9" fill="#C96420" font-weight="700">NaN sensor /</text>
+      <text x="402" y="112" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.9" fill="#C96420" font-weight="700">power loss</text>
+
+      <rect x="492" y="94" width="72" height="22" rx="2" fill="#EEF3ED"/>
+      <text x="528" y="103" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.9" fill="#C96420" font-weight="700">power loss /</text>
+      <text x="528" y="112" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="5.9" fill="#C96420" font-weight="700">bad sensor</text>
+
+      <!-- DISCARD_LOCKED box -->
+      <rect x="210" y="148" width="260" height="48" rx="5" fill="#F1934E" stroke="#163B37" stroke-width="2.2"/>
+      <text x="340" y="168" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="10.2" font-weight="700" fill="#163B37">DISCARD_LOCKED</text>
+      <text x="340" y="183" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7" fill="#163B37">HEATER OFF &bull; CHUTE LOCKED &bull; REASON LOGGED</text>
+
+      <!-- Recovery arrow back to IDLE -->
+      <path d="M 210 172 L 46 172 L 46 80" fill="none" stroke="#163B37" stroke-width="1.5" marker-end="url(#arr)"/>
+      <text x="128" y="166" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.1" font-weight="700" fill="#163B37">remove cassette + re-seat + reset</text>
+
+      <!-- COMPLETE return arrow -->
+      <path d="M 648 78 L 648 206 L 34 206 L 34 80" fill="none" stroke="#648E81" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+      <text x="340" y="216" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6" fill="#648E81">CLEAN CYCLE RESET: remove cassette + re-seat + reset button (blind button press rejected!)</text>
+    </svg>
+  </div>
+
+  <h2>Fault codes implemented &amp; verified (7 / 7 Python unit tests passing)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%;">Reason Code</th>
+        <th style="width:39%;">Trigger Condition</th>
+        <th style="width:17%;">Hardware Input</th>
+        <th style="width:20%;">Required Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mono">ERR_LATE_REFILL</td>
+        <td>Mass rises &gt; 2.0 g above peak after intake refill cutoff elapsed.</td>
+        <td>HX711 load cell</td>
+        <td>Lock + discard</td>
+      </tr>
+      <tr>
+        <td class="mono">ERR_INTAKE_TIMEOUT</td>
+        <td>Batch sits open past max intake window before closing lid/starting heat.</td>
+        <td>Monotonic timer</td>
+        <td>Lock + discard</td>
+      </tr>
+      <tr>
+        <td class="mono">ERR_POWER_LOSS</td>
+        <td>Brownout or reboot while persisted NVS flag <span class="code-chip">active_batch = true</span>.</td>
+        <td>ESP32 NVS / POR</td>
+        <td>Boot straight to lock</td>
+      </tr>
+      <tr>
+        <td class="mono">ERR_THERMAL_FLOOR</td>
+        <td>Chamber temp drops below profile floor during Stage 1 or Stage 2.</td>
+        <td>DS18B20 + IR probe</td>
+        <td>Heater off + lock</td>
+      </tr>
+      <tr>
+        <td class="mono">ERR_SENSOR_FAULT</td>
+        <td>NaN, disconnected wire, or out-of-range mass/temp/RH reading.</td>
+        <td>All active sensors</td>
+        <td>Heater off + lock</td>
+      </tr>
+      <tr>
+        <td class="mono">ERR_LID_OPEN</td>
+        <td>Lid reed switch or cassette seat switch opens mid-treatment.</td>
+        <td>Reed / micro switch</td>
+        <td>Heater off + lock</td>
+      </tr>
+      <tr>
+        <td class="mono">ERR_BOOT_INVALID</td>
+        <td>Cassette removed during intake or corrupted persisted state.</td>
+        <td>Presence switch</td>
+        <td>Lock + discard</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2" style="margin-top:10px;">
+    <div class="panel" style="margin-bottom:0;">
+      <div class="micro" style="margin-bottom:4px;">HARD SAFETY INVARIANTS (BY DESIGN)</div>
+      <p style="font-size:7.8pt; line-height:1.45;">
+        &bull; <strong>Chute unlocks ONLY</strong> when <span class="code-chip">state == READY_TO_DROP</span> <em>and</em> <span class="code-chip">fault == NONE</span>.<br>
+        &bull; <strong>Heater enables ONLY</strong> in active thermal states with zero faults.<br>
+        &bull; <strong>Zero dynamic heap</strong> (<span class="code-chip">malloc</span>-free C++17) — predictable on microcontrollers.<br>
+        &bull; <strong>Blind reset fails:</strong> controller must observe cassette removed, re-seated, <em>then</em> explicit reset press.
+      </p>
+    </div>
+    <div class="callout" style="margin:0;">
+      <div class="callout-title">Two honesty notes built into the code</div>
+      <p>1. Default timings/temps (<span class="code-chip">65 °C</span>, <span class="code-chip">600 s</span>, <span class="code-chip">55 °C</span>, <span class="code-chip">3600 s</span>) are <strong>unvalidated placeholders</strong> — never ship them as food-safety recipes.<br>
+      2. <span class="code-chip">READY_TO_DROP</span> intentionally avoids the word “SAFE.” Add independent hardware thermal cutoffs (UR-recognized fuse/thermostat) in any real heater — firmware is never the sole fire guard.</p>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:10px; padding:8px 12px;">
+    <div class="micro" style="margin-bottom:3px;">WEEK 5 BREADBOARD BOM (ROUGH ESTIMATE ~$25–$45, FOR BENCH DEMO ONLY — NO MAINS AC!)</div>
+    <p style="font-size:7.7pt;">ESP32-S3-DevKitC (~$10) + HX711 + 1 kg load cell (~$6) + DS18B20 probe (~$4) + SHT4x RH/T breakout (~$6) + reed switch + button + breadboard/jumper wires (~$8). <strong>Test heating logic with an LED/relay indicator first — no wall-powered heaters on a breadboard.</strong></p>
+  </div>
+
+  <div class="ftr">
+    <span>HOME APPLIANCE DESIGN &nbsp;/&nbsp; TEST: python3 -m unittest discover -s firmware</span>
+    <span>05 &nbsp;/&nbsp; 08</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6: BOM & PRICING REALITY CHECK ==================== -->
+<section class="page">
+  <div class="hdr">
+    <div class="hdr-left">
+      <span class="swatch-pair"><span class="swatch g"></span><span class="swatch o"></span></span>
+      <span>SECOND PRESS &nbsp;/&nbsp; ECONOMICS &amp; CERTIFICATION</span>
+    </div>
+    <div>CONCEPT 0.2</div>
+  </div>
+
+  <h1>Real cost &amp; price math</h1>
+  <p class="lead">Every number below comes straight from <span class="code-chip">bom/core_kit_bom.csv</span> and <span class="code-chip">bom/one_flagship_bom.csv</span> via <span class="code-chip">scripts/bom_summary.py</span>. All values are <strong>unquoted estimates</strong> — replace them with at least two vendor quotes per custom part before announcing MSRP.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:27%;">Product Tier (Unquoted EST.)</th>
+        <th class="r" style="width:14%;">Direct COGS*</th>
+        <th class="r" style="width:14%;">Upfront NRE</th>
+        <th class="c" style="width:9%;">Batch</th>
+        <th class="r" style="width:12%;">Landed/u</th>
+        <th class="r" style="width:12%;">DTC (3.5×)</th>
+        <th class="r" style="width:12%;">Retail (5×)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="key" rowspan="2">Core Mechanical<br><span class="micro">+ food-contact docs</span></td>
+        <td class="r mono" rowspan="2">$16.40–$34.60</td>
+        <td class="r mono" rowspan="2">$16k–$49k</td>
+        <td class="c mono">2,000</td>
+        <td class="r mono">$24–$59</td>
+        <td class="r mono"><strong>$85–$206</strong></td>
+        <td class="r mono">$122–$295</td>
+      </tr>
+      <tr>
+        <td class="c mono">5,000</td>
+        <td class="r mono">$20–$44</td>
+        <td class="r mono"><strong>$69–$155</strong></td>
+        <td class="r mono">$98–$222</td>
+      </tr>
+      <tr>
+        <td class="key" rowspan="2">Core+ (w/ BLE puck)<br><span class="micro">+ FCC Part 15 SDoC</span></td>
+        <td class="r mono" rowspan="2">$25.70–$52.20</td>
+        <td class="r mono" rowspan="2">$22k–$64k</td>
+        <td class="c mono">2,000</td>
+        <td class="r mono">$37–$84</td>
+        <td class="r mono">$128–$295</td>
+        <td class="r mono">$184–$422</td>
+      </tr>
+      <tr>
+        <td class="c mono">5,000</td>
+        <td class="r mono">$30–$65</td>
+        <td class="r mono">$105–$228</td>
+        <td class="r mono">$150–$325</td>
+      </tr>
+      <tr>
+        <td class="key" rowspan="3">One Flagship Tower<br><span class="micro">+ UL 1026/ETL + FCC</span></td>
+        <td class="r mono" rowspan="3">$99.50–$196.50</td>
+        <td class="r mono" rowspan="3">$58k–$151k</td>
+        <td class="c mono">500</td>
+        <td class="r mono">$216–$499</td>
+        <td class="r mono" style="color:#C96420;"><strong>$754–$1,745</strong></td>
+        <td class="r mono" style="color:#C96420;">$1,078–$2,492</td>
+      </tr>
+      <tr>
+        <td class="c mono">2,000</td>
+        <td class="r mono">$129–$272</td>
+        <td class="r mono" style="color:#C96420;"><strong>$450–$952</strong></td>
+        <td class="r mono" style="color:#C96420;">$642–$1,360</td>
+      </tr>
+      <tr>
+        <td class="c mono">10,000</td>
+        <td class="r mono">$105–$212</td>
+        <td class="r mono"><strong>$369–$741</strong></td>
+        <td class="r mono">$526–$1,058</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small-note" style="margin-top:3px;">*Direct COGS = parts + assembly + packaging + inbound freight/duty + early scrap buffer. Excludes annual NRTL fees, liability insurance, support/warranty reserves, customer acquisition, and process authority lab studies.</p>
+
+  <h2>DTC 3.5× implied price bands vs. pitch targets (5,000-unit batch)</h2>
+  <div class="panel" style="padding:10px 14px;">
+    <svg class="svg-wrap" viewBox="0 0 680 148" xmlns="http://www.w3.org/2000/svg">
+      <!-- Scale: $0..$850 mapped x=150..650 (width 500 -> 0.588 px/$) -->
+      <!-- Grid lines -->
+      <line x1="150" y1="20" x2="150" y2="114" stroke="#163B37" stroke-width="1"/>
+      <line x1="208.8" y1="20" x2="208.8" y2="114" stroke="#C5DCD0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="267.6" y1="20" x2="267.6" y2="114" stroke="#C5DCD0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="326.5" y1="20" x2="326.5" y2="114" stroke="#C5DCD0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="444.1" y1="20" x2="444.1" y2="114" stroke="#C5DCD0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="561.8" y1="20" x2="561.8" y2="114" stroke="#C5DCD0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="650" y1="20" x2="650" y2="114" stroke="#C5DCD0" stroke-width="1" stroke-dasharray="3 3"/>
+
+      <!-- Row 1: Core Mech ($69-$155) vs target $79 -->
+      <text x="142" y="37" text-anchor="end" font-size="8.4" font-weight="700" fill="#163B37">Core Mechanical</text>
+      <text x="142" y="47" text-anchor="end" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.4" fill="#648E81">5k units DTC</text>
+      <rect x="190.6" y="28" width="50.6" height="18" rx="2" fill="#163B37"/>
+      <text x="247" y="40" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.2" font-weight="700" fill="#163B37">$69–$155</text>
+      <!-- Target marker $79 -->
+      <line x1="196.5" y1="24" x2="196.5" y2="50" stroke="#F1934E" stroke-width="2.2"/>
+
+      <!-- Row 2: Core+ ($105-$228) vs target $99 -->
+      <text x="142" y="69" text-anchor="end" font-size="8.4" font-weight="700" fill="#163B37">Core+ (w/ Puck)</text>
+      <text x="142" y="79" text-anchor="end" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.4" fill="#648E81">5k units DTC</text>
+      <rect x="211.8" y="60" width="72.3" height="18" rx="2" fill="#648E81"/>
+      <text x="290" y="72" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.2" font-weight="700" fill="#163B37">$105–$228</text>
+      <!-- Target marker $99 -->
+      <line x1="208.2" y1="56" x2="208.2" y2="82" stroke="#F1934E" stroke-width="2.2"/>
+
+      <!-- Row 3: One Tower ($389-$793) vs target $279 -->
+      <text x="142" y="101" text-anchor="end" font-size="8.4" font-weight="700" fill="#163B37">One Tower</text>
+      <text x="142" y="111" text-anchor="end" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.4" fill="#C96420">5k units DTC</text>
+      <rect x="378.8" y="92" width="237.6" height="18" rx="2" fill="#F1934E" stroke="#C96420" stroke-width="1"/>
+      <text x="497" y="104" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="7.2" font-weight="700" fill="#163B37">$389–$793 (gap vs $279!)</text>
+      <!-- Target marker $279 -->
+      <line x1="314.1" y1="86" x2="314.1" y2="114" stroke="#C96420" stroke-width="2.4"/>
+      <text x="314.1" y="13" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.2" font-weight="700" fill="#C96420">PITCH $279</text>
+
+      <!-- Axis labels -->
+      <text x="150" y="128" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.8" fill="#355853">$0</text>
+      <text x="208.8" y="128" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.8" fill="#355853">$100</text>
+      <text x="267.6" y="128" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.8" fill="#355853">$200</text>
+      <text x="326.5" y="128" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.8" fill="#355853">$300</text>
+      <text x="444.1" y="128" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.8" fill="#355853">$500</text>
+      <text x="561.8" y="128" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.8" fill="#355853">$700</text>
+      <text x="650" y="128" text-anchor="middle" font-family="Adwaita Mono, Liberation Mono, monospace" font-size="6.8" fill="#355853">$850</text>
+
+      <!-- Legend note -->
+      <text x="150" y="142" font-size="6.8" fill="#648E81">Orange vertical tick = original pitch target ($79 Core / $99 Core+ / $279 One). Bars = 3.5× landed cost estimate.</text>
+    </svg>
+  </div>
+
+  <h2>Upfront compliance &amp; tooling breakdown (why launch sequence matters)</h2>
+  <div class="grid-3">
+    <div class="panel" style="margin-bottom:0; padding:9px 11px;">
+      <div class="micro" style="color:#163B37; font-weight:700;">CORE MECHANICAL</div>
+      <div style="font-size:16pt; font-weight:700; margin:3px 0;">$16k–$49k</div>
+      <p style="font-size:7.4pt;">Stamping die + silicone molds + 2 PP/high-temp molds + food-contact docs. <strong>$0 UL/ETL. $0 FCC.</strong></p>
+    </div>
+    <div class="panel" style="margin-bottom:0; padding:9px 11px;">
+      <div class="micro" style="color:#163B37; font-weight:700;">CORE+ BLE PUCK ADD</div>
+      <div style="font-size:16pt; font-weight:700; margin:3px 0;">+$6k–$15.5k</div>
+      <p style="font-size:7.4pt;">PCB/stencil + puck enclosure mold + <strong>FCC Part 15 Subpart B host test</strong> (~$2.5k–$5k, 2–4 wks). AAA cells avoid Li-ion UN 38.3 fees.</p>
+    </div>
+    <div class="callout" style="margin:0; padding:9px 11px;">
+      <div class="callout-title" style="font-size:7.2pt; font-family:var(--mono);">ONE FLAGSHIP TOWER</div>
+      <div style="font-size:16pt; font-weight:700; color:var(--ink); margin:3px 0;">$58k–$151k</div>
+      <p style="font-size:7.4pt;">Steel molds ($42k–$114k) + <strong>UL 1026/ETL + FUS</strong> ($11.5k–$28k, 8–16 wks) + FCC + food-contact tests ($4k–$9k).</p>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:11px;">
+    <div class="callout-title">Key insight for making Second Press available</div>
+    <p><strong>Core Mechanical</strong> puts real hardware inside real air fryers near <strong>$79–$99 DTC</strong> once COGS tracks the low end (~$16–$22) at 2k–5k units. Meanwhile, <strong>One</strong> needs either <strong>$349–$499+ DTC positioning</strong> or major design simplification &amp; volume before $279 is honest. Always use <strong>UR-recognized</strong> internal heaters, fuses, and power supplies on One to avoid costly NRTL component re-testing. [8]</p>
+  </div>
+
+  <div class="ftr">
+    <span>HOME APPLIANCE DESIGN &nbsp;/&nbsp; EDIT BOM CSVs &amp; RE-RUN scripts/bom_summary.py</span>
+    <span>06 &nbsp;/&nbsp; 08</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 7: 6-WEEK SPRINT & GATES ==================== -->
+<section class="page">
+  <div class="hdr">
+    <div class="hdr-left">
+      <span class="swatch-pair"><span class="swatch g"></span><span class="swatch o"></span></span>
+      <span>SECOND PRESS &nbsp;/&nbsp; ENGINEERING SCHEDULE</span>
+    </div>
+    <div>CONCEPT 0.2</div>
+  </div>
+
+  <h1>Six weeks to Core proof</h1>
+  <p class="lead">Built for one solo builder working part time. Each week ends with a pass/revise/stop decision — change <strong>one</strong> variable when a test misses its goal, and never skip ahead to tooling deposits.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:7%;">Wk</th>
+        <th style="width:52%;">Build or measure (log file in repo)</th>
+        <th style="width:41%;">Decision to advance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="font-size:15pt; font-weight:700; color:var(--ink);">01</td>
+        <td><strong>Multi-feedstock audit</strong><br>For 7 days, weigh clean juicer pulp, nut/oat okara, smoothie pulp &amp; spent grain separately. Log wet g, mL, texture. Discard each sample.<br><span class="code-chip">data/week1_feedstock_audit.csv</span></td>
+        <td>Lock top <strong>2 recurring clean inputs</strong> (≥ 2×/wk combined). If most waste is mixed scraps, stop and rethink the input.</td>
+      </tr>
+      <tr>
+        <td style="font-size:15pt; font-weight:700; color:var(--ink);">02</td>
+        <td><strong>Roller-cassette v1 vs. frame vs. hand</strong><br>Room-temp coupon test (100×100 mm). Run 5 paired trials on smooth mashed potatoes, then top-2 feedstocks. Time tool-free cleanup.<br><span class="code-chip">data/week2_depth_worksheet.csv</span></td>
+        <td><strong>≥ 4 of 5</strong> guided trials inside <strong>1.5–2.5 mm</strong> band AND median range beats hand spreading. Zero residue rinse in <strong>&lt; 2 min</strong>.</td>
+      </tr>
+      <tr>
+        <td style="font-size:15pt; font-weight:700; color:var(--ink);">03</td>
+        <td><strong>Air-fryer / impingement dry benchmark</strong><br>Test <strong>304 SS perforated cassette</strong> vs. 3 mm vs. flat tray (3 matched discard-only runs). Measure plug-meter Wh, min, and edge-vs-center gap.<br><span class="code-chip">data/week3_dry_benchmark.csv</span></td>
+        <td>Measure actual dry time (test “~50% faster” honestly!) and actual dry recovery %. Target edge-center gap <strong>&lt; 5 pp</strong>.</td>
+      </tr>
+      <tr>
+        <td style="font-size:15pt; font-weight:700; color:var(--ink);">04</td>
+        <td><strong>Manual press (Core) vs. DC auger (One)</strong><br>Test sticky non-edible dough proxy. Measure mass spread across 4 portions, jamming/force (or amps), and screw-root wash time.</td>
+        <td>Hit <strong>40 ± 2 g</strong> repeatability &amp; <strong>&lt; 60 s</strong> wash. Keep manual press for Core if auger jams or traps oily paste!</td>
+      </tr>
+      <tr>
+        <td style="font-size:15pt; font-weight:700; color:var(--ink);">05</td>
+        <td><strong>ESP32-S3 fail-closed breadboard</strong><br>Wire HX711 + DS18B20 + SHT4x + reed switch to run <span class="code-chip">batch_fsm.cpp</span> (LED indicator only — no mains AC heater!).</td>
+        <td>Verify <strong>all faults lock</strong> (late refill, timeout, power drop, temp dip, NaN, lid open) &amp; resist blind reset until cassette removed.</td>
+      </tr>
+      <tr>
+        <td style="font-size:15pt; font-weight:700; color:var(--ink);">06</td>
+        <td><strong>Process authority &amp; quote packet</strong><br>Fill <span class="code-chip">docs/PROCESS_AUTHORITY_PACKET.md</span> with real Wk 1–3 CSV data + 2–3 low-a<sub>w</sub> formulas. Get 2 written quotes per Core part.</td>
+        <td>Advance to Core pilot (10–25 kits) <strong>only if</strong> Wk 1–4 pass, real buyers want Core, and quoted COGS fits your price target.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Go / No-Go funding gates (protect your savings)</h2>
+  <div class="grid-4" style="gap:8px;">
+    <div class="gate-card">
+      <h4>GATE A &bull; WK 2</h4>
+      <p>Clean pulp ≥ 2×/wk AND 2 mm spreader beats hand 4/5 trials with &lt; 2 min wash.</p>
+    </div>
+    <div class="gate-card">
+      <h4>GATE B &bull; WK 4</h4>
+      <p>Air-fryer cassette cuts gap &lt; 5 pp &amp; press hits 40 ± 2 g cleanly.</p>
+    </div>
+    <div class="gate-card o">
+      <h4>GATE C &bull; WK 6</h4>
+      <p>Process authority reviews data &amp; outlines realistic eat-fresh / lab test scope.</p>
+    </div>
+    <div class="gate-card o">
+      <h4>GATE D &bull; TOOLING</h4>
+      <p>2+ quotes, FDA 21 CFR material docs, &amp; real Core demand before mold deposit!</p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:8px; padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+    <div>
+      <div class="micro" style="color:var(--ink); font-weight:700; margin-bottom:2px;">GATE E &bull; BEFORE SECOND PRESS ONE FREEZE</div>
+      <span class="small-note">Core proves repeat weekly buyers + quoted One COGS hits DTC/retail multiplier + $58k–$151k NRE funded.</span>
+    </div>
+    <span class="pill dark" style="white-space:nowrap;">EARN STAGE 3</span>
+  </div>
+
+  <div class="panel" style="margin-top:10px; padding:9px 12px;">
+    <div class="micro" style="margin-bottom:4px;">HOW TO READ THE BENCH TESTS</div>
+    <p style="font-size:7.8pt; line-height:1.45;">
+      <strong>Mass loss (%)</strong> = 100 × (starting wet mass − ending dry mass) ÷ starting wet mass <em>(tare subtracted first)</em>.<br>
+      <strong>Edge-center gap (pp)</strong> = |edge loss % − center loss %|. Example: 82% edge − 79% center = <strong>3.0 pp</strong> (beats &lt; 5 pp target).<br>
+      <strong>Dry recovery (%)</strong> = 100 × ending dry flake mass ÷ starting wet pulp mass <em>(sets how many trays equal 20 g of flakes)</em>.
+    </p>
+  </div>
+
+  <div class="callout" style="margin-top:8px;">
+    <div class="callout-title">All targets above are engineering hypotheses — not safety certification.</div>
+    <p>Passing Weeks 1–6 proves your hardware works consistently and is worth building a small pilot. It does <strong>not</strong> make prototype output edible or shelf-stable. Always discard bench batches after weighing and inspection.</p>
+  </div>
+
+  <div class="ftr">
+    <span>HOME APPLIANCE DESIGN &nbsp;/&nbsp; DETAILS: docs/WEEKLY_TESTS.md &amp; docs/PRODUCT_STRATEGY.md</span>
+    <span>07 &nbsp;/&nbsp; 08</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 8: PRINTABLE WORKSHEET ==================== -->
+<section class="page" style="padding: 0.36in 0.50in 0.34in 0.50in;">
+  <div class="hdr">
+    <div class="hdr-left">
+      <span class="swatch-pair"><span class="swatch g"></span><span class="swatch o"></span></span>
+      <span>SECOND PRESS &nbsp;/&nbsp; FILLABLE WORKSHEET</span>
+    </div>
+    <div>CONCEPT 0.2</div>
+  </div>
+
+  <h1 style="margin-top:11px; margin-bottom:5px; font-size:26pt;">Does the 2.0 mm cassette help?</h1>
+  <p class="lead" style="margin-bottom:9px; font-size:9.4pt;">Test smooth mashed potatoes at room temperature first (no heat), comparing hand spreading vs. your cassette. Discard all samples. Print a fresh sheet for each real pulp/okara feedstock.</p>
+
+  <div class="grid-4" style="margin-bottom:8px;">
+    <div><span class="micro">DATE</span><div class="field-box" style="height:20px;"></div></div>
+    <div><span class="micro">TEST MATERIAL</span><div class="field-box" style="height:20px;"></div></div>
+    <div><span class="micro">OPENING (mm × mm)</span><div class="field-box" style="height:20px;"></div></div>
+    <div><span class="micro">TARGET GAP (2.0 / 3.0 mm)</span><div class="field-box" style="height:20px;"></div></div>
+  </div>
+
+  <div style="display:flex; gap:14px; align-items:center; margin-bottom:7px;">
+    <div style="flex:1;">
+      <div class="step-item" style="margin-bottom:4px;">
+        <span class="badge">1</span>
+        <p style="font-size:7.6pt;">For a 100 × 100 mm square: <strong>2.0 mm = 20 mL</strong> (3.0 mm = 30 mL). Weigh one level sample to set identical mass for both methods.</p>
+      </div>
+      <div class="step-item" style="margin-bottom:4px;">
+        <span class="badge">2</span>
+        <p style="font-size:7.6pt;">Use two equal portions per pair. Alternate which method goes first (Pair 1 Hand first; Pair 2 Cassette first). Bare spot = <strong>0.0 mm</strong>.</p>
+      </div>
+      <div class="step-item">
+        <span class="badge">3</span>
+        <p style="font-size:7.6pt;">Probe center (C) and 4 points 15 mm inside each corner to 0.5 mm. <strong>Range = highest reading − lowest reading.</strong> Time rinse on real pulp!</p>
+      </div>
+    </div>
+    <div style="width:112px; text-align:center;">
+      <svg width="102" height="102" viewBox="0 0 118 118" xmlns="http://www.w3.org/2000/svg">
+        <rect x="7" y="7" width="104" height="104" fill="#EEF3ED" stroke="#163B37" stroke-width="2"/>
+        <circle cx="24" cy="24" r="9" fill="#163B37"/><text x="24" y="27.5" text-anchor="middle" font-family="Adwaita Mono, monospace" font-size="9" font-weight="700" fill="#FCFCF7">1</text>
+        <circle cx="94" cy="24" r="9" fill="#163B37"/><text x="94" y="27.5" text-anchor="middle" font-family="Adwaita Mono, monospace" font-size="9" font-weight="700" fill="#FCFCF7">2</text>
+        <circle cx="59" cy="59" r="9" fill="#F1934E" stroke="#163B37" stroke-width="1.2"/><text x="59" y="62.5" text-anchor="middle" font-family="Adwaita Mono, monospace" font-size="9" font-weight="700" fill="#163B37">C</text>
+        <circle cx="24" cy="94" r="9" fill="#163B37"/><text x="24" y="97.5" text-anchor="middle" font-family="Adwaita Mono, monospace" font-size="9" font-weight="700" fill="#FCFCF7">3</text>
+        <circle cx="94" cy="94" r="9" fill="#163B37"/><text x="94" y="97.5" text-anchor="middle" font-family="Adwaita Mono, monospace" font-size="9" font-weight="700" fill="#FCFCF7">4</text>
+      </svg>
+      <div class="micro" style="margin-top:2px; font-size:6.2pt;">TOP VIEW &bull; 15 mm IN</div>
+    </div>
+  </div>
+
+  <table style="margin-top:2px;">
+    <thead>
+      <tr>
+        <th class="c" style="width:6%; padding:4.5px 4px;">Pair</th>
+        <th style="width:14%; padding:4.5px 5px;">Method</th>
+        <th class="c" style="width:9%; padding:4.5px 4px;">Mass g</th>
+        <th class="c" style="width:7%; padding:4.5px 4px;">1</th>
+        <th class="c" style="width:7%; padding:4.5px 4px;">2</th>
+        <th class="c" style="width:7%; padding:4.5px 4px;">C</th>
+        <th class="c" style="width:7%; padding:4.5px 4px;">3</th>
+        <th class="c" style="width:7%; padding:4.5px 4px;">4</th>
+        <th class="c" style="width:11%; padding:4.5px 4px;">Range mm</th>
+        <th class="c" style="width:11%; padding:4.5px 4px;">Wash sec</th>
+        <th class="c" style="width:14%; padding:4.5px 4px;">Residue? Y/N</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="c mono" style="padding:3.5px 4px;">1</td><td class="key" style="padding:3.5px 5px;">Hand</td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td></tr>
+      <tr class="guide-row"><td class="c mono" style="padding:3.5px 4px;">1</td><td class="key" style="padding:3.5px 5px;">Cassette</td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td></tr>
+      <tr><td class="c mono" style="padding:3.5px 4px;">2</td><td class="key" style="padding:3.5px 5px;">Hand</td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td></tr>
+      <tr class="guide-row"><td class="c mono" style="padding:3.5px 4px;">2</td><td class="key" style="padding:3.5px 5px;">Cassette</td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td></tr>
+      <tr><td class="c mono" style="padding:3.5px 4px;">3</td><td class="key" style="padding:3.5px 5px;">Hand</td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td></tr>
+      <tr class="guide-row"><td class="c mono" style="padding:3.5px 4px;">3</td><td class="key" style="padding:3.5px 5px;">Cassette</td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td></tr>
+      <tr><td class="c mono" style="padding:3.5px 4px;">4</td><td class="key" style="padding:3.5px 5px;">Hand</td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td></tr>
+      <tr class="guide-row"><td class="c mono" style="padding:3.5px 4px;">4</td><td class="key" style="padding:3.5px 5px;">Cassette</td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td></tr>
+      <tr><td class="c mono" style="padding:3.5px 4px;">5</td><td class="key" style="padding:3.5px 5px;">Hand</td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td></tr>
+      <tr class="guide-row"><td class="c mono" style="padding:3.5px 4px;">5</td><td class="key" style="padding:3.5px 5px;">Cassette</td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td><td style="padding:3.5px 3px;"><span class="box-sm" style="height:15px;"></span></td></tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:9px;">
+    <div class="micro" style="margin-bottom:3px;">DECISION &nbsp;/&nbsp; DEPTH READINGS IN MILLIMETERS (DIGITAL COPY: data/week2_depth_worksheet.csv)</div>
+    <p class="small-note" style="margin-bottom:6px; font-size:7.2pt;">Count a cassette trial only if all 5 readings fall within <strong>1.5–2.5 mm</strong> (for 2.0 mm target; use 2.5–3.5 mm for 3.0 mm baseline). Sort each method’s 5 ranges and take the middle value (median). Advance if <strong>≥ 4 of 5</strong> cassette trials qualify, median range beats hand, and pulp washes clean in <strong>&lt; 120 s</strong>.</p>
+    <div class="grid-4" style="margin-bottom:6px;">
+      <div><span class="micro">CASSETTE PASSES / 5</span><div class="field-box" style="height:22px;"></div></div>
+      <div><span class="micro">HAND MEDIAN (mm)</span><div class="field-box" style="height:22px;"></div></div>
+      <div><span class="micro">CASSETTE MEDIAN (mm)</span><div class="field-box" style="height:22px;"></div></div>
+      <div><span class="micro">ADVANCE OR REVISE</span><div class="field-box" style="height:22px;"></div></div>
+    </div>
+    <div class="grid-2" style="margin-bottom:6px;">
+      <div><span class="micro">MEDIAN PULP WASH TIME (SEC)</span><div class="field-box" style="height:22px;"></div></div>
+      <div><span class="micro">SEEP-THROUGH / TEARING? (Y/N + NOTES)</span><div class="field-box" style="height:22px;"></div></div>
+    </div>
+    <div>
+      <span class="micro">SINGLE NEXT CHANGE (CHANGE ONLY ONE THING BEFORE REPEATING)</span>
+      <div class="field-box" style="height:22px;"></div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:9px; margin-bottom:6px; padding:7px 11px;">
+    <div class="micro" style="margin-bottom:2px;">PROJECT QUICKSTART COMMANDS (fish shell, from repo root)</div>
+    <p style="font-family:var(--mono); font-size:6.6pt; line-height:1.45; color:var(--ink);">
+      python3 scripts/bom_summary.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# BOM &amp; price reality check<br>
+      python3 cad/core_cassette_freecad.py --calc &nbsp;&nbsp;# Volume &amp; air-fryer fit check<br>
+      python3 firmware/state_machine.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Interactive fail-closed FSM demo
+    </p>
+  </div>
+
+  <div class="ftr">
+    <span>HOME APPLIANCE DESIGN &nbsp;/&nbsp; MECHANICAL TESTS ONLY — DISCARD ALL SAMPLES</span>
+    <span>08 &nbsp;/&nbsp; 08</span>
+  </div>
+</section>
+
+</body>
+</html>

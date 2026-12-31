@@ -1,0 +1,2 @@
+date,trial_id,feedstock_type,appliance_model,mode,set_temp_c,measured_min_c,measured_steady_c,tray_config,sheet_thickness_mm,tare_g,start_wet_g,end_dry_g,total_time_min,energy_wh,edge_start_g,edge_end_g,center_start_g,center_end_g,edge_loss_pct,center_loss_pct,gap_pp,dry_recovery_pct,ambient_rh_pct,discarded,notes
+2026-12-31,EX-T1,carrot_pulp,Example air fryer (REPLACE),dehydrate,60,56,60,perforated_cassette,2.0,180.0,80.0,14.4,150,240,10.0,1.8,10.0,2.1,82.0,79.0,3.0,18.0,45,yes,DELETE EXAMPLE ROW; formula = 100*(start-end)/start

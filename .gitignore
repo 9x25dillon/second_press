@@ -1,0 +1,20 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generated FreeCAD exports (re-run freecadcmd cad/core_cassette_freecad.py)
+cad/out/
+
+# OS / editor artifacts
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Local notes / secrets (never commit)
+.env
+.env.*
+private/

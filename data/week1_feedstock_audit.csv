@@ -1,0 +1,2 @@
+date,session_id,feedstock_type,source_machine,prewash_done,wet_mass_g,est_volume_ml,texture_notes,oil_or_sugar_level,clean_source_verified,discarded,notes
+2026-12-31,EX-01,carrot_pulp,Example juicer (REPLACE),yes,120,140,fibrous damp,low,yes,yes,DELETE THIS EXAMPLE ROW before totaling

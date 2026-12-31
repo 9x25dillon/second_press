@@ -1,0 +1,31 @@
+{
+  "design_name": "SecondPress_Core_Cassette_v0_2",
+  "notes": "Single source of truth for Week 2-3 prototyping. Change values after measuring your own air fryer and Week 1 pulp yield.",
+  "opening_width_mm": 100.0,
+  "opening_length_mm": 100.0,
+  "full_opening_width_mm": 170.0,
+  "full_opening_length_mm": 170.0,
+  "border_wall_mm": 7.0,
+  "sheet_thickness_mm": 2.0,
+  "baseline_thickness_mm": 3.0,
+  "tray_base_thickness_mm": 1.6,
+  "rail_height_mm": 8.0,
+  "rail_width_mm": 7.0,
+  "wiper_overlap_mm": 6.0,
+  "wiper_depth_mm": 14.0,
+  "wiper_height_mm": 18.0,
+  "clearance_mm": 0.4,
+  "perf_hole_dia_mm": 1.8,
+  "perf_pitch_mm": 4.5,
+  "handle_length_mm": 24.0,
+  "target_bar_flake_g": 5.0,
+  "bars_per_batch": 4,
+  "est_dry_recovery_fraction": 0.18,
+  "est_wet_density_g_per_ml": 0.95,
+  "air_fryer_presets_mm": {
+    "compact_4qt_square": [195.0, 195.0],
+    "standard_5_8qt_square": [215.0, 215.0],
+    "large_8qt_dual_zone_slot": [140.0, 220.0],
+    "box_dehydrator_small_tray": [240.0, 240.0]
+  }
+}
